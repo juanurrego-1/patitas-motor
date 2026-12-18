@@ -121,3 +121,13 @@ La cola solo apunta al último nodo.
 Ese nodo no sabe quién está antes de él.
 Para borrarlo necesito el nodo anterior, porque su siguiente debe quedar en null y él pasa a ser la nueva cola.
 Por eso toca recorrer desde cabeza hasta llegar al anterior.
+
+## Comparación: ListaEnlazada vs. arreglo
+
+| Operación | ListaEnlazada | Arreglo |
+| --- | --- | --- |
+| Agregar al final | O(n) | O(1) |
+| Agregar al inicio | O(1) | O(n) |
+| Acceder a la atención número k | O(n) | O(1) |
+| Buscar | O(n) | O(n) |
+| Eliminar la primera | O(1) | O(n) |
