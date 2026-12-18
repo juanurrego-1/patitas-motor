@@ -73,3 +73,51 @@ Agrego C al inicio:
 cabeza -> [C] -> [A] -> [B] -> null
 cola -> [B]
 Cambia el siguiente de C y cambia cabeza. Cola no cambia.
+
+## Complejidad
+
+agregarAlFinal: O(1). No recorre, usa cola.
+agregarAlInicio: O(1). No recorre, usa cabeza.
+recorrer: O(n). Pasa por todos los nodos.
+aArreglo: O(n). Pasa por todos los nodos.
+estaVacia: O(1). Solo mira tamanio.
+obtenerTamanio: O(1). Solo devuelve tamanio.
+
+## Eliminar
+
+### 1. Eliminar la cabeza
+cabeza -> [A] -> [B] -> [C] -> null
+cola -> [C]
+Borro A:
+cabeza -> [B] -> [C] -> null
+cola -> [C]
+Cambia cabeza. Ahora apunta a B.
+
+### 2. Eliminar un nodo del medio
+cabeza -> [A] -> [B] -> [C] -> null
+cola -> [C]
+Borro B:
+cabeza -> [A] -> [C] -> null
+cola -> [C]
+El siguiente de A ahora apunta a C.
+
+### 3. Eliminar la cola
+cabeza -> [A] -> [B] -> [C] -> null
+cola -> [C]
+Borro C:
+cabeza -> [A] -> [B] -> null
+cola -> [B]
+El siguiente de B queda en null y cola ahora es B.
+
+## Complejidad de buscar, insertar y eliminar
+
+buscar: O(n). Puede tocar pasar por todos los nodos.
+insertarDespuesDe: O(n). Primero toca buscar el nodo.
+eliminar: O(n). Primero toca buscar el nodo.
+
+## Por qué eliminar la cola toca recorrer
+
+La cola solo apunta al último nodo.
+Ese nodo no sabe quién está antes de él.
+Para borrarlo necesito el nodo anterior, porque su siguiente debe quedar en null y él pasa a ser la nueva cola.
+Por eso toca recorrer desde cabeza hasta llegar al anterior.
