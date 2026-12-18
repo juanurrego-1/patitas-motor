@@ -205,3 +205,42 @@ El historial quedó exactamente como debía después de cada paso. El último re
 | RegistroClinico | Secuencial | Guarda un historial por mascota, indexado con un Map | Buscar el historial de una mascota O(1), registrar una atención O(1) |
 | Recepcion | FIFO | Dos colas: urgencias primero, generales después | Registrar llegada O(1), llamar al siguiente O(1) |
 | Editor | LIFO | Envuelve al RegistroClinico con las pilas de deshacer y rehacer | Agregar O(1), eliminar O(n), deshacer O(n), rehacer O(n) |
+
+## Diseño recursivo del catálogo
+
+### contarServicios(categoria)
+- Caso base: la categoría no tiene subcategorías. Devuelve solo la cantidad de sus propios servicios.
+- Reducción: se llama a sí misma con cada subcategoría, que es un catálogo más pequeño.
+- Combinación: suma sus propios servicios con los resultados de todas las subcategorías.
+
+### listarCatalogo(categoria, nivel)
+- Caso base: la categoría no tiene subcategorías. Imprime su nombre y sus servicios, y no hace más llamadas.
+- Reducción: se llama a sí misma con cada subcategoría y con nivel + 1, para aumentar la sangría.
+- Combinación: imprime primero la categoría y sus servicios, y después el listado de cada subcategoría en orden.
+
+### profundidad(categoria)
+- Caso base: la categoría no tiene subcategorías. Devuelve 1, porque ella sola es un nivel.
+- Reducción: se llama a sí misma con cada subcategoría.
+- Combinación: devuelve 1 más la mayor profundidad entre sus subcategorías. Si no tiene subcategorías, ese máximo es 0.
+
+## Traza de la pila de llamadas: contarServicios("Cirugías")
+
+1. Se llama contarServicios(Cirugías). Su total empieza en 0, porque no tiene servicios propios.
+   Pila: [Cirugías]
+
+2. Recorre su primera subcategoría y se llama contarServicios(Esterilización). Su total empieza en 2.
+   Pila: [Cirugías, Esterilización]
+
+3. Esterilización no tiene subcategorías, así que es el caso base: devuelve 2 y sale de la pila.
+   El total de Cirugías queda en 0 + 2 = 2.
+   Pila: [Cirugías]
+
+4. Recorre su segunda subcategoría y se llama contarServicios(Limpieza dental). Su total empieza en 1.
+   Pila: [Cirugías, Limpieza dental]
+
+5. Limpieza dental no tiene subcategorías, así que es el caso base: devuelve 1 y sale de la pila.
+   El total de Cirugías queda en 2 + 1 = 3.
+   Pila: [Cirugías]
+
+6. Cirugías ya no tiene más subcategorías: devuelve 3 y la pila queda vacía.
+   Pila: []
