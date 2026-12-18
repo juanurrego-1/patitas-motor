@@ -194,3 +194,14 @@ El resultado del programa coincide con el cálculo manual: Toby, Luna, Kira, Roc
 ## Verificación
 
 El historial quedó exactamente como debía después de cada paso. El último rehacer no hizo nada porque agregar C vació la pila de rehacer. Deshacer y rehacer con la pila vacía devuelven null y no producen errores.
+
+## Estructuras del motor
+
+| Estructura | Principio | Uso en Patitas | Complejidad de operaciones principales |
+| --- | --- | --- | --- |
+| ListaEnlazada | Secuencial | Historial de atenciones de cada mascota | Agregar al final O(1), agregar al inicio O(1), buscar O(n), eliminar O(n), acceder a la posición k O(n) |
+| Cola | FIFO | Sala de espera: el primero en llegar es el primero en ser llamado | Encolar O(1), desencolar O(1), ver el frente O(1) |
+| Pila | LIFO | Deshacer y rehacer: se revierte la última acción | Apilar O(1), desapilar O(1), ver el tope O(1) |
+| RegistroClinico | Secuencial | Guarda un historial por mascota, indexado con un Map | Buscar el historial de una mascota O(1), registrar una atención O(1) |
+| Recepcion | FIFO | Dos colas: urgencias primero, generales después | Registrar llegada O(1), llamar al siguiente O(1) |
+| Editor | LIFO | Envuelve al RegistroClinico con las pilas de deshacer y rehacer | Agregar O(1), eliminar O(n), deshacer O(n), rehacer O(n) |

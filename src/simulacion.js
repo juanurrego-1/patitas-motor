@@ -1,3 +1,4 @@
+const Editor = require("./Editor");
 const Recepcion = require("./Recepcion");
 
 let llegadas = [
@@ -11,6 +12,7 @@ let llegadas = [
 ];
 
 let recepcion = new Recepcion();
+let editor = new Editor();
 let resultados = [];
 let indice = 0;
 let tiempo = 480;
@@ -62,6 +64,22 @@ for (let resultado of resultados) {
       " | atención: " + formatearHora(resultado.horaAtencion) +
       " | espera: " + espera + " minutos"
   );
+
+  let atencion = {
+    motivo: resultado.motivo,
+    tipo: resultado.tipo,
+    horaLlegada: resultado.horaLlegada,
+    horaAtencion: resultado.horaAtencion
+  };
+
+  if (resultado.mascota === "Nala") {
+    editor.agregar("Rocky", atencion);
+    console.log("Error: la atención de Nala quedó registrada en Rocky");
+    editor.deshacer();
+    console.log("Error corregido con deshacer");
+  }
+
+  editor.agregar(resultado.mascota, atencion);
 }
 
 let sumaUrgencias = 0;
@@ -83,3 +101,28 @@ for (let resultado of resultados) {
 
 console.log("Espera promedio de urgencias:", sumaUrgencias / cantidadUrgencias, "minutos");
 console.log("Espera promedio de generales:", sumaGenerales / cantidadGenerales, "minutos");
+
+console.log("");
+console.log("Historiales actualizados:");
+
+for (let [mascota, historial] of editor.registro.historiales) {
+  console.log(mascota);
+
+  historial.recorrer(function (atencion) {
+    console.log(
+      "  " + atencion.motivo +
+      " | " + atencion.tipo +
+      " | atención: " + formatearHora(atencion.horaAtencion)
+    );
+  });
+}
+
+console.log("");
+
+let siguiente = recepcion.llamarSiguiente();
+
+if (siguiente === null) {
+  console.log("La sala está vacía, no hay nadie para llamar.");
+} else {
+  console.log("Siguiente:", siguiente.mascota);
+}
