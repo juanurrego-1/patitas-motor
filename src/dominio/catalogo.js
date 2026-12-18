@@ -1,4 +1,4 @@
-const catalogo = {
+﻿const catalogo = {
   nombre: "Patitas",
   servicios: [],
   subcategorias: [
@@ -69,7 +69,6 @@ function contarServicios(categoria) {
   return total;
 }
 
-console.log("Total de servicios:", contarServicios(catalogo));
 
 function listarCatalogo(categoria, nivel) {
   console.log("  ".repeat(nivel) + categoria.nombre);
@@ -83,7 +82,6 @@ function listarCatalogo(categoria, nivel) {
   }
 }
 
-listarCatalogo(catalogo, 0);
 
 function profundidad(categoria) {
   let mayor = 0;
@@ -99,7 +97,6 @@ function profundidad(categoria) {
   return 1 + mayor;
 }
 
-console.log("Profundidad:", profundidad(catalogo));
 
 function buscarServicio(categoria, nombre) {
   for (const servicio of categoria.servicios) {
@@ -119,8 +116,6 @@ function buscarServicio(categoria, nombre) {
   return null;
 }
 
-console.log(buscarServicio(catalogo, "Gata"));
-console.log(buscarServicio(catalogo, "Peluquería"));
 
 function rutaDeServicio(categoria, nombre) {
   for (const servicio of categoria.servicios) {
@@ -140,8 +135,6 @@ function rutaDeServicio(categoria, nombre) {
   return null;
 }
 
-console.log(rutaDeServicio(catalogo, "Gata"));
-console.log(rutaDeServicio(catalogo, "Peluquería"));
 
 function sumarPrecios(categoria) {
   let total = 0;
@@ -162,7 +155,6 @@ function precioPaquete(categoria) {
 }
 
 let cirugias = catalogo.subcategorias[1];
-console.log("Paquete Cirugías:", precioPaquete(cirugias));
 
 function serviciosEnRango(categoria, min, max) {
   let resultado = [];
@@ -180,28 +172,4 @@ function serviciosEnRango(categoria, min, max) {
   return resultado;
 }
 
-console.log(serviciosEnRango(catalogo, 80000, 150000));
-
-console.log("--- Pruebas ---");
-
-// Primer nivel de categorías: Rabia está en Vacunas
-console.log(buscarServicio(catalogo, "Rabia"));
-console.log(rutaDeServicio(catalogo, "Rabia"));
-
-// Nivel más profundo: Consulta oftalmológica
-console.log(buscarServicio(catalogo, "Consulta oftalmológica"));
-console.log(rutaDeServicio(catalogo, "Consulta oftalmológica"));
-
-// No existe
-console.log(buscarServicio(catalogo, "Peluquería"));
-console.log(rutaDeServicio(catalogo, "Peluquería"));
-
-// Paquete de una categoría y de una categoría vacía
-let vacunas = catalogo.subcategorias[2];
-console.log("Paquete Vacunas:", precioPaquete(vacunas));
-console.log("Paquete vacío:", precioPaquete({ nombre: "Vacía", servicios: [], subcategorias: [] }));
-
-// Rango sin resultados
-console.log(serviciosEnRango(catalogo, 1000000, 2000000));
-
-module.exports = catalogo;
+module.exports = { catalogo, contarServicios, listarCatalogo, profundidad, buscarServicio, rutaDeServicio, sumarPrecios, precioPaquete, serviciosEnRango };

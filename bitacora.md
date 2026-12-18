@@ -296,3 +296,39 @@ En cambio, la versión iterativa usa memoria O(1): reutiliza la misma variable p
 - Imprimir al revés: recursiva. Es la única donde la recursión sí gana: la versión iterativa necesitaría crear un arreglo o una pila auxiliar y llenarla, mientras que la recursiva logra el orden inverso solo con el orden de las líneas, aprovechando la pila de llamadas. Como los historiales de una mascota son cortos, el riesgo de desbordamiento es bajo. Si algún día un historial creciera a miles de atenciones, habría que cambiarla por la iterativa con pila explícita.
 
 En resumen: la recursión no es más rápida, usa más memoria y tiene un límite duro. Solo se queda donde hace el código más simple, que es imprimir al revés. Las versiones recursivas de tamaño, costo y búsqueda quedan como ejercicio de diseño, no como las oficiales del motor.
+
+## Cierre: resumen de los 12 MiniRetos
+
+| MiniReto | Qué construí | Estructura elegida y por qué |
+| --- | --- | --- |
+| 1 | El nodo como pieza básica | Nodo con dato y siguiente: permite enlazar datos sin saber cuántos habrá |
+| 2 | Historial de atenciones | Lista enlazada: el historial crece sin tamaño fijo y el orden cronológico importa |
+| 3 | Operaciones sobre el historial | Lista enlazada: buscar, insertar y eliminar recorriendo nodos |
+| 4 | Casos borde | Lista enlazada probada vacía, con un elemento y eliminando la cabeza |
+| 5 | Registro de varias mascotas | Map de nombre a lista: encontrar un historial por nombre en O(1) promedio |
+| 6 | Recepción por orden de llegada | Cola FIFO: se atiende en el orden en que llegaron |
+| 7 | Urgencias con prioridad | Dos colas: urgencias primero, sin romper el orden dentro de cada grupo |
+| 8 | Deshacer acciones | Pila LIFO: la última acción es la primera que se revierte |
+| 9 | Rehacer y editor completo | Dos pilas: deshacer y rehacer se alimentan entre sí |
+| 10 | Catálogo de servicios | Árbol de categorías: la jerarquía de servicios es naturalmente un árbol |
+| 11 | Búsqueda y precios en el catálogo | Recursión sobre el árbol: cada subcategoría se resuelve igual que la categoría |
+| 12 | Recursión contra iteración | Recursión solo donde simplifica (imprimir al revés); iteración en el resto por memoria O(1) y sin desbordar la pila |
+
+En el reto final integré todo en demo.js, organicé src/ en estructuras/ y dominio/, escribí las pruebas finales y documenté el motor como Patitas v1.0.## Cierre: resumen de los 12 MiniRetos
+
+| MiniReto | Qué construí | Estructura elegida y por qué |
+| --- | --- | --- |
+| 1 | La clase Nodo y tres atenciones de Lola enlazadas | Nodo con dato y siguiente: permite enlazar datos sin saber cuántos habrá |
+| 2 | La lista enlazada con cabeza y cola | Lista enlazada: el historial crece sin tamaño fijo y guardar la cola hace agregar al final O(1) |
+| 3 | Buscar, insertar después de un nodo y eliminar | Lista enlazada recorrida nodo a nodo: O(n) en tiempo, O(1) en memoria |
+| 4 | Registro clínico con historiales y reporte (v0.1) | Map de mascota a lista: encontrar un historial por nombre en O(1) promedio |
+| 5 | Cola FIFO con nodos para turnos | Cola: se atiende en el orden de llegada |
+| 6 | Recepción con dos colas de prioridad | Dos colas: urgencias primero, sin romper el orden dentro de cada grupo |
+| 7 | Pila LIFO y deshacer/rehacer con dos pilas | Pila: la última acción es la primera que se revierte |
+| 8 | Simulación completa (v0.2) | Colas, pilas y listas trabajando juntas en un mismo flujo |
+| 9 | Catálogo recursivo: contar, listar y profundidad | Árbol de categorías: la jerarquía de servicios es naturalmente un árbol |
+| 10 | Búsquedas recursivas: servicio, ruta, paquete y rango | Recursión sobre el árbol: cada subcategoría se resuelve igual que la categoría |
+| 11 | Lista recursiva contra iterativa | Recursión solo donde simplifica (imprimir al revés); iteración en el resto por memoria O(1) y sin desbordar la pila, como pasó con 100.000 nodos |
+| 12 | Integración y documentación de Patitas v1.0 | demo.js reúne catálogo, recepción, editor e historiales; src/ organizado en estructuras/ y dominio/ |
+
+Patitas v1.0 queda documentado en el README, con pruebas en pruebas/todo.js y demostración en demo.js.

@@ -1,13 +1,13 @@
-const Editor = require("./Editor");
-const Recepcion = require("./Recepcion");
+﻿const Editor = require("./dominio/Editor");
+const Recepcion = require("./dominio/Recepcion");
 
 let llegadas = [
   { mascota: "Toby", tipo: "General", motivo: "Control de vacunas", horaLlegada: 480 },
-  { mascota: "Max", tipo: "General", motivo: "Revisión de piel", horaLlegada: 485 },
-  { mascota: "Luna", tipo: "Urgencia", motivo: "Intoxicación", horaLlegada: 490 },
-  { mascota: "Simón", tipo: "General", motivo: "Corte de uñas", horaLlegada: 500 },
+  { mascota: "Max", tipo: "General", motivo: "RevisiÃ³n de piel", horaLlegada: 485 },
+  { mascota: "Luna", tipo: "Urgencia", motivo: "IntoxicaciÃ³n", horaLlegada: 490 },
+  { mascota: "SimÃ³n", tipo: "General", motivo: "Corte de uÃ±as", horaLlegada: 500 },
   { mascota: "Kira", tipo: "Urgencia", motivo: "Herida en pata", horaLlegada: 505 },
-  { mascota: "Nala", tipo: "General", motivo: "Desparasitación", horaLlegada: 520 },
+  { mascota: "Nala", tipo: "General", motivo: "DesparasitaciÃ³n", horaLlegada: 520 },
   { mascota: "Rocky", tipo: "Urgencia", motivo: "Dificultad para respirar", horaLlegada: 540 }
 ];
 
@@ -61,7 +61,7 @@ for (let resultado of resultados) {
   console.log(
     resultado.mascota +
       " | llegada: " + formatearHora(resultado.horaLlegada) +
-      " | atención: " + formatearHora(resultado.horaAtencion) +
+      " | atenciÃ³n: " + formatearHora(resultado.horaAtencion) +
       " | espera: " + espera + " minutos"
   );
 
@@ -74,7 +74,7 @@ for (let resultado of resultados) {
 
   if (resultado.mascota === "Nala") {
     editor.agregar("Rocky", atencion);
-    console.log("Error: la atención de Nala quedó registrada en Rocky");
+    console.log("Error: la atenciÃ³n de Nala quedÃ³ registrada en Rocky");
     editor.deshacer();
     console.log("Error corregido con deshacer");
   }
@@ -112,7 +112,7 @@ for (let [mascota, historial] of editor.registro.historiales) {
     console.log(
       "  " + atencion.motivo +
       " | " + atencion.tipo +
-      " | atención: " + formatearHora(atencion.horaAtencion)
+      " | atenciÃ³n: " + formatearHora(atencion.horaAtencion)
     );
   });
 }
@@ -122,7 +122,7 @@ console.log("");
 let siguiente = recepcion.llamarSiguiente();
 
 if (siguiente === null) {
-  console.log("La sala está vacía, no hay nadie para llamar.");
+  console.log("La sala estÃ¡ vacÃ­a, no hay nadie para llamar.");
 } else {
   console.log("Siguiente:", siguiente.mascota);
 }

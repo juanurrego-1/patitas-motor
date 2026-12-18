@@ -1,49 +1,52 @@
-# Registro Clínico Veterinario
+﻿# Patitas v1.0
 
-## Qué es el proyecto
+Motor de gestiÃ³n para la clÃ­nica veterinaria Patitas, escrito en JavaScript con Node.js, sin dependencias externas. Maneja el catÃ¡logo de servicios, la recepciÃ³n de mascotas con prioridad para urgencias, los historiales clÃ­nicos y la correcciÃ³n de registros con deshacer y rehacer.
 
-Es un motor que integra los historiales clínicos de varias mascotas en un registro. Cada mascota tiene su propio historial de atenciones, y con esos datos se genera un reporte con su historial, su número de atenciones, su costo total y su última vacunación.
+## CÃ³mo ejecutar
 
-## Cómo ejecutarlo
+DemostraciÃ³n completa, con un solo comando:
 
-```bash
-node src/reporte.js
-```
+    node demo.js
 
-## Qué estructuras contiene
+Muestra cinco secciones: el catÃ¡logo con su jerarquÃ­a, la simulaciÃ³n de una maÃ±ana con urgencias, una correcciÃ³n usando deshacer y rehacer, los historiales finales con su costo total, y la bÃºsqueda de un servicio con su ruta y el precio de un paquete.
 
-- `ListaEnlazada`: guarda el historial de atenciones de cada mascota.
-- `RegistroClinico`: guarda un historial por mascota usando un `Map`, donde la clave es el nombre de la mascota.
+Pruebas de todas las estructuras:
 
-## Cola de recepción
+    node pruebas/todo.js
 
-Después de encolar a Lola, Toby y Mía:
+Cada prueba imprime OK o FALLA. Incluye un caso normal y un caso borde por estructura.
 
-```text
-frente                              final
-  ↓                                   ↓
-[Lola] → [Toby] → [Mía] → null
-```
+## Estructuras implementadas y su uso en Patitas
 
-Después de desencolar una vez, sale Lola porque llegó primero:
+- Nodo (src/estructuras/Nodo.js): guarda un dato y la referencia al siguiente. Es la pieza bÃ¡sica de la lista, la cola y la pila.
+- ListaEnlazada (src/estructuras/ListaEnlazada.js): guarda el historial de atenciones de cada mascota en orden cronolÃ³gico. Permite agregar, buscar, insertar despuÃ©s de una atenciÃ³n, eliminar, recorrer y versiones recursivas de tamaÃ±o, costo total y bÃºsqueda, ademÃ¡s de imprimir el historial al revÃ©s.
+- Cola (src/estructuras/Cola.js): orden de llegada en recepciÃ³n, primero en entrar, primero en salir. Recepcion usa dos colas, una de urgencias y una general, para atender urgencias primero sin perder el orden dentro de cada grupo.
+- Pila (src/estructuras/Pila.js): Ãºltimo en entrar, primero en salir. El Editor usa dos pilas, deshacer y rehacer, porque la Ãºltima acciÃ³n registrada es la primera que se revierte.
+- Ãrbol de categorÃ­as (src/dominio/catalogo.js): el catÃ¡logo es un Ã¡rbol donde cada categorÃ­a tiene servicios y subcategorÃ­as. Se recorre recursivamente para listar, contar, medir profundidad, buscar un servicio, obtener su ruta, sumar precios, calcular el precio de un paquete y filtrar por rango de precio.
+- Map (src/dominio/RegistroClinico.js): asocia cada mascota con su ListaEnlazada de historial, para encontrar el historial por nombre sin recorrer los demÃ¡s.
 
-```text
-frente                final
-  ↓                     ↓
-[Toby] → [Mía] → null
+## OrganizaciÃ³n del cÃ³digo
 
-Atendida: Lola
-```
+- src/estructuras/: Nodo, ListaEnlazada, Cola, Pila.
+- src/dominio/: RegistroClinico, Recepcion, Editor, catalogo.
+- demo.js: demostraciÃ³n final.
+- pruebas/todo.js: pruebas finales.
+- bitacora.md: registro de decisiones de cada MiniReto.
 
-## Novedades de la v0.2
+## Tabla de complejidades
 
-- Recepción con dos colas de prioridad: las urgencias se atienden antes que las generales, y dentro de cada cola manda el orden de llegada (FIFO).
-- Simulación de la mañana del sábado con siete mascotas, con orden de atención, horas, esperas y espera promedio por tipo.
-- Cada atención terminada se registra en el historial de la mascota a través del Editor.
-- Sistema de deshacer y rehacer con dos pilas (LIFO): si después de deshacer se hace una acción nueva, ya no se puede rehacer lo anterior.
-- Validación de seguridad: llamar al siguiente con la sala vacía muestra un mensaje y no produce errores.
+| Estructura | OperaciÃ³n | Tiempo | Memoria extra |
+| --- | --- | --- | --- |
+| ListaEnlazada | agregarAlInicio | O(1) | O(1) |
+| ListaEnlazada | agregarAlFinal | O(1) con referencia al Ãºltimo, O(n) sin ella | O(1) |
+| ListaEnlazada | obtenerTamanio | O(1) | O(1) |
+| ListaEnlazada | buscar / eliminar / insertarDespuesDe | O(n) | O(1) |
+| ListaEnlazada | recorrer / aArreglo | O(n) | O(1) / O(n) |
+| ListaEnlazada | tamanioRecursivo / costoTotalRecursivo / buscarRecursivo / imprimirAlReves | O(n) | O(n) por la pila de llamadas |
+| Cola | encolar / desencolar / verFrente / estaVacia / tamanio | O(1) | O(1) |
+| Pila | apilar / desapilar / verTope / estaVacia / tamanio | O(1) | O(1) |
+| Ãrbol (catÃ¡logo) | listar / contar / sumar precios / precio de paquete | O(n) | O(h) por la recursiÃ³n |
+| Ãrbol (catÃ¡logo) | buscar servicio / ruta | O(n) en el peor caso | O(h) |
+| Map (historiales) | obtener o crear el historial de una mascota | O(1) promedio | O(1) |
 
-## Cómo ejecutar la simulación
-
-```bash
-node src/simulacion.js
+n es la cantidad de elementos y h la altura del Ã¡rbol.
