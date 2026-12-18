@@ -244,3 +244,19 @@ El historial quedó exactamente como debía después de cada paso. El último re
 
 6. Cirugías ya no tiene más subcategorías: devuelve 3 y la pila queda vacía.
    Pila: []
+
+   ## El error del descuento repetido
+
+Si precioPaquete aplicara el 10 % de descuento dentro de la función recursiva, el descuento se aplicaría una vez por cada nivel, no una sola vez al final.
+
+Con la categoría Cirugías pasaría esto:
+
+- Esterilización suma 280000 + 350000 = 630000, y con su descuento devuelve 567000.
+- Limpieza dental suma 150000, y con su descuento devuelve 135000.
+- Cirugías suma 567000 + 135000 = 702000, y vuelve a aplicar el descuento: devuelve 631800.
+
+El resultado correcto es 702000, porque el total sin descuento es 780000 y el 10 % se resta una sola vez: 780000 * 0.9 = 702000.
+
+El error da 631800, es decir, descuenta 70200 de más. Cada servicio terminó con el descuento aplicado dos veces, una en su subcategoría y otra en Cirugías. Además, un servicio más profundo recibiría el descuento más veces que uno superficial, así que el precio dependería de la profundidad y no solo del total.
+
+Por eso separamos las funciones: sumarPrecios hace la recursión sin tocar el descuento, y precioPaquete aplica el 0.9 una única vez sobre el total ya sumado.

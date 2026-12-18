@@ -101,4 +101,107 @@ function profundidad(categoria) {
 
 console.log("Profundidad:", profundidad(catalogo));
 
+function buscarServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return servicio;
+    }
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    let encontrado = buscarServicio(subcategoria, nombre);
+
+    if (encontrado !== null) {
+      return encontrado;
+    }
+  }
+
+  return null;
+}
+
+console.log(buscarServicio(catalogo, "Gata"));
+console.log(buscarServicio(catalogo, "Peluquería"));
+
+function rutaDeServicio(categoria, nombre) {
+  for (const servicio of categoria.servicios) {
+    if (servicio.nombre === nombre) {
+      return [categoria.nombre, nombre];
+    }
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    let ruta = rutaDeServicio(subcategoria, nombre);
+
+    if (ruta !== null) {
+      return [categoria.nombre, ...ruta];
+    }
+  }
+
+  return null;
+}
+
+console.log(rutaDeServicio(catalogo, "Gata"));
+console.log(rutaDeServicio(catalogo, "Peluquería"));
+
+function sumarPrecios(categoria) {
+  let total = 0;
+
+  for (const servicio of categoria.servicios) {
+    total += servicio.precio;
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    total += sumarPrecios(subcategoria);
+  }
+
+  return total;
+}
+
+function precioPaquete(categoria) {
+  return sumarPrecios(categoria) * 0.9;
+}
+
+let cirugias = catalogo.subcategorias[1];
+console.log("Paquete Cirugías:", precioPaquete(cirugias));
+
+function serviciosEnRango(categoria, min, max) {
+  let resultado = [];
+
+  for (const servicio of categoria.servicios) {
+    if (servicio.precio >= min && servicio.precio <= max) {
+      resultado.push(servicio);
+    }
+  }
+
+  for (const subcategoria of categoria.subcategorias) {
+    resultado = resultado.concat(serviciosEnRango(subcategoria, min, max));
+  }
+
+  return resultado;
+}
+
+console.log(serviciosEnRango(catalogo, 80000, 150000));
+
+console.log("--- Pruebas ---");
+
+// Primer nivel de categorías: Rabia está en Vacunas
+console.log(buscarServicio(catalogo, "Rabia"));
+console.log(rutaDeServicio(catalogo, "Rabia"));
+
+// Nivel más profundo: Consulta oftalmológica
+console.log(buscarServicio(catalogo, "Consulta oftalmológica"));
+console.log(rutaDeServicio(catalogo, "Consulta oftalmológica"));
+
+// No existe
+console.log(buscarServicio(catalogo, "Peluquería"));
+console.log(rutaDeServicio(catalogo, "Peluquería"));
+
+// Paquete de una categoría y de una categoría vacía
+let vacunas = catalogo.subcategorias[2];
+console.log("Paquete Vacunas:", precioPaquete(vacunas));
+console.log("Paquete vacío:", precioPaquete({ nombre: "Vacía", servicios: [], subcategorias: [] }));
+
+// Rango sin resultados
+console.log(serviciosEnRango(catalogo, 1000000, 2000000));
+
 module.exports = catalogo;
