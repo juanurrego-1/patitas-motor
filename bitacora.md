@@ -154,3 +154,26 @@ Encolar es O(1) en ambas: la cola agrega el nodo nuevo usando la referencia `fin
 La diferencia está al desencolar. La cola solo mueve la referencia `frente` al siguiente nodo, por eso es O(1) y no contiene ciclos. En cambio, `shift()` saca el primer elemento del arreglo y mueve todos los demás una posición, por eso es O(n).
 
 Por eso, con 100.000 turnos, la cola con nodos tardó 16.996 ms y el arreglo con `push` y `shift` tardó 546.894 ms.
+
+## Cálculo manual de la simulación
+
+Cada atención dura 20 minutos y hay un solo consultorio.
+
+| Orden | Mascota | Tipo | Hora de llegada | Hora de inicio |
+| --- | --- | --- | --- | --- |
+| 1 | Toby | General | 8:00 | 8:00 |
+| 2 | Luna | Urgencia | 8:10 | 8:20 |
+| 3 | Kira | Urgencia | 8:25 | 8:40 |
+| 4 | Rocky | Urgencia | 9:00 | 9:00 |
+| 5 | Max | General | 8:05 | 9:20 |
+| 6 | Simón | General | 8:20 | 9:40 |
+| 7 | Nala | General | 8:40 | 10:00 |
+
+Toby se atiende a las 8:00 porque es el único que ha llegado. Cuando el consultorio queda libre a las 8:20, Luna ya llegó y es urgencia, por eso pasa antes que Max y Simón. Lo mismo pasa con Kira a las 8:40 y con Rocky a las 9:00. Cuando ya no hay urgencias esperando, se atienden las generales en orden de llegada: Max, Simón y Nala.
+
+## Comparación con el cálculo manual
+
+El resultado del programa coincide con el cálculo manual: Toby, Luna, Kira, Rocky, Max, Simón y Nala, con las mismas horas de inicio.
+
+- Espera promedio de urgencias: 8.333333333333334 minutos
+- Espera promedio de generales: 58.75 minutos
