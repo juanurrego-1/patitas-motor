@@ -260,3 +260,39 @@ El resultado correcto es 702000, porque el total sin descuento es 780000 y el 10
 El error da 631800, es decir, descuenta 70200 de más. Cada servicio terminó con el descuento aplicado dos veces, una en su subcategoría y otra en Cirugías. Además, un servicio más profundo recibiría el descuento más veces que uno superficial, así que el precio dependería de la profundidad y no solo del total.
 
 Por eso separamos las funciones: sumarPrecios hace la recursión sin tocar el descuento, y precioPaquete aplica el 0.9 una única vez sobre el total ya sumado.
+
+## Por qué imprimirAlReves funciona sin arreglos ni pilas
+
+La clave está en el orden de las dos líneas: primero se llama a imprimir con el nodo siguiente y después se imprime el nodo actual.
+
+Al recorrer la lista, cada llamada queda en pausa esperando a que termine la siguiente, y cada llamada recuerda cuál era su nodo. Esa espera se guarda en la pila de llamadas: la primera atención queda al fondo de la pila y la última queda en el tope.
+
+Cuando se llega al final (nodo null), las llamadas empiezan a terminar en orden inverso: primero termina la última, que imprime la atención más reciente, y de última termina la primera, que imprime la más antigua.
+
+Es decir, no escribimos ninguna pila, pero la pila de llamadas de JavaScript ya es una pila (LIFO): la última llamada en entrar es la primera en salir. Ese orden de salida es exactamente el historial al revés.
+
+## Iterativo contra recursivo
+
+| Operación | Tiempo iterativo | Memoria iterativa | Tiempo recursivo | Memoria recursiva |
+| --- | --- | --- | --- | --- |
+| Tamaño | O(1), porque la lista guarda el contador | O(1) | O(n), recorre todos los nodos | O(n), una llamada en la pila por nodo |
+| Costo total | O(n) | O(1), solo guarda el total | O(n) | O(n), una llamada en la pila por nodo |
+| Buscar | O(n) en el peor caso | O(1), solo guarda el nodo actual | O(n) en el peor caso | O(n) en el peor caso, una llamada por nodo visitado |
+| Imprimir al revés | O(n) | O(n), necesitaría un arreglo o una pila auxiliar | O(n) | O(n), pero la pila es la de llamadas, no una estructura escrita por nosotros |
+
+### El desbordamiento con 100.000 nodos
+
+Al ejecutar tamanioRecursivo() sobre una lista de 100.000 atenciones, Node lanzó: RangeError: Maximum call stack size exceeded. La versión iterativa devolvió 100000 sin problema.
+
+La causa es la memoria O(n) de la recursión: contar no puede devolver nada hasta que la llamada del nodo siguiente devuelva, así que las 100.000 llamadas quedan vivas al mismo tiempo en la pila, cada una guardando su nodo y su suma pendiente. La pila de llamadas tiene un tamaño máximo fijo, y al superarlo el programa se cae.
+
+En cambio, la versión iterativa usa memoria O(1): reutiliza la misma variable para el nodo actual, así que da igual si la lista tiene 10 o 100.000 nodos.
+
+## Decisión: versión oficial de cada operación
+
+- Tamaño: iterativa. obtenerTamanio() es O(1) en tiempo y memoria porque la lista ya guarda el contador, mientras que la recursiva recorre todo y puede desbordar la pila. No hay ninguna ventaja en la recursiva.
+- Costo total: iterativa. Ambas tardan O(n), pero la iterativa usa memoria O(1) y la recursiva O(n), con riesgo de RangeError en historiales muy largos.
+- Buscar: iterativa. Mismo tiempo O(n) en el peor caso, pero la iterativa usa memoria O(1). La recursiva no aporta nada aquí.
+- Imprimir al revés: recursiva. Es la única donde la recursión sí gana: la versión iterativa necesitaría crear un arreglo o una pila auxiliar y llenarla, mientras que la recursiva logra el orden inverso solo con el orden de las líneas, aprovechando la pila de llamadas. Como los historiales de una mascota son cortos, el riesgo de desbordamiento es bajo. Si algún día un historial creciera a miles de atenciones, habría que cambiarla por la iterativa con pila explícita.
+
+En resumen: la recursión no es más rápida, usa más memoria y tiene un límite duro. Solo se queda donde hace el código más simple, que es imprimir al revés. Las versiones recursivas de tamaño, costo y búsqueda quedan como ejercicio de diseño, no como las oficiales del motor.

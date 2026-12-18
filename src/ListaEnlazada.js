@@ -34,7 +34,8 @@ class ListaEnlazada {
 
     this.tamanio++;
   }
-    recorrer(callback) {
+
+  recorrer(callback) {
     let actual = this.cabeza;
 
     while (actual !== null) {
@@ -53,7 +54,7 @@ class ListaEnlazada {
     return arreglo;
   }
 
-    estaVacia() {
+  estaVacia() {
     return this.tamanio === 0;
   }
 
@@ -61,7 +62,7 @@ class ListaEnlazada {
     return this.tamanio;
   }
 
-    buscar(condicion) {
+  buscar(condicion) {
     let actual = this.cabeza;
 
     while (actual !== null) {
@@ -74,7 +75,7 @@ class ListaEnlazada {
     return null;
   }
 
-    insertarDespuesDe(condicion, dato) {
+  insertarDespuesDe(condicion, dato) {
     let actual = this.cabeza;
 
     while (actual !== null) {
@@ -96,7 +97,7 @@ class ListaEnlazada {
     return false;
   }
 
-    eliminar(condicion) {
+  eliminar(condicion) {
     let anterior = null;
     let actual = this.cabeza;
 
@@ -121,6 +122,54 @@ class ListaEnlazada {
     }
 
     return null;
+  }
+
+  tamanioRecursivo() {
+    function contar(nodo) {
+      if (nodo === null) {
+        return 0;
+      }
+      return 1 + contar(nodo.siguiente);
+    }
+
+    return contar(this.cabeza);
+  }
+
+  costoTotalRecursivo() {
+    function sumar(nodo) {
+      if (nodo === null) {
+        return 0;
+      }
+      return (nodo.dato.costo || 0) + sumar(nodo.siguiente);
+    }
+
+    return sumar(this.cabeza);
+  }
+
+  buscarRecursivo(condicion) {
+    function buscar(nodo) {
+      if (nodo === null) {
+        return null;
+      }
+      if (condicion(nodo.dato)) {
+        return nodo.dato;
+      }
+      return buscar(nodo.siguiente);
+    }
+
+    return buscar(this.cabeza);
+  }
+
+    imprimirAlReves() {
+    function imprimir(nodo) {
+      if (nodo === null) {
+        return;
+      }
+      imprimir(nodo.siguiente);
+      console.log(nodo.dato);
+    }
+
+    imprimir(this.cabeza);
   }
 }
 
