@@ -14,3 +14,23 @@ node src/reporte.js
 
 - `ListaEnlazada`: guarda el historial de atenciones de cada mascota.
 - `RegistroClinico`: guarda un historial por mascota usando un `Map`, donde la clave es el nombre de la mascota.
+
+## Cola de recepción
+
+Después de encolar a Lola, Toby y Mía:
+
+```text
+frente                              final
+  ↓                                   ↓
+[Lola] → [Toby] → [Mía] → null
+```
+
+Después de desencolar una vez, sale Lola porque llegó primero:
+
+```text
+frente                final
+  ↓                     ↓
+[Toby] → [Mía] → null
+
+Atendida: Lola
+```

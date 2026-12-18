@@ -7,11 +7,3 @@ class Nodo {
 
 module.exports = Nodo;
 
-nodo1.siguiente = null;
-
-actual = cabeza;
-
-while (actual !== null) {
-  console.log(actual.dato);
-  actual = actual.siguiente;
-}

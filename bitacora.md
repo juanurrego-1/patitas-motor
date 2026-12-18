@@ -131,3 +131,26 @@ Por eso toca recorrer desde cabeza hasta llegar al anterior.
 | Acceder a la atención número k | O(n) | O(1) |
 | Buscar | O(n) | O(n) |
 | Eliminar la primera | O(1) | O(n) |
+
+## Medición con 100.000 turnos
+
+- Cola con nodos: 16.996 ms
+- Arreglo con push y shift: 546.894 ms
+
+## Complejidades
+
+| Operación | Cola con nodos | Arreglo con push y shift |
+| --- | --- | --- |
+| Encolar | O(1) | O(1) |
+| Desencolar | O(1) | O(n) |
+| Ver frente | O(1) | O(1) |
+| Esta vacía | O(1) | O(1) |
+| Tamaño | O(1) | O(1) |
+
+## Explicación de la diferencia
+
+Encolar es O(1) en ambas: la cola agrega el nodo nuevo usando la referencia `final` y el arreglo agrega al final con `push`.
+
+La diferencia está al desencolar. La cola solo mueve la referencia `frente` al siguiente nodo, por eso es O(1) y no contiene ciclos. En cambio, `shift()` saca el primer elemento del arreglo y mueve todos los demás una posición, por eso es O(n).
+
+Por eso, con 100.000 turnos, la cola con nodos tardó 16.996 ms y el arreglo con `push` y `shift` tardó 546.894 ms.
