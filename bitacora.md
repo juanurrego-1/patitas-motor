@@ -177,3 +177,20 @@ El resultado del programa coincide con el cálculo manual: Toby, Luna, Kira, Roc
 
 - Espera promedio de urgencias: 8.333333333333334 minutos
 - Espera promedio de generales: 58.75 minutos
+
+## Traza de deshacer y rehacer
+
+| Paso | Historial | Pila de deshacer | Pila de rehacer |
+| --- | --- | --- | --- |
+| 1. agregar A | [A] | [agregar A] | [] |
+| 2. agregar B | [A, B] | [agregar A, agregar B] | [] |
+| 3. eliminar A | [B] | [agregar A, agregar B, eliminar A] | [] |
+| 4. deshacer | [A, B] | [agregar A, agregar B] | [eliminar A] |
+| 5. deshacer | [A] | [agregar A] | [eliminar A, agregar B] |
+| 6. rehacer | [A, B] | [agregar A, agregar B] | [eliminar A] |
+| 7. agregar C | [A, B, C] | [agregar A, agregar B, agregar C] | [] |
+| 8. rehacer | [A, B, C] | [agregar A, agregar B, agregar C] | [] |
+
+## Verificación
+
+El historial quedó exactamente como debía después de cada paso. El último rehacer no hizo nada porque agregar C vació la pila de rehacer. Deshacer y rehacer con la pila vacía devuelven null y no producen errores.
